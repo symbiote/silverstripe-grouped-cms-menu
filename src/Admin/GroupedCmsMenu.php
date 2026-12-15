@@ -190,6 +190,9 @@ class GroupedCmsMenu extends Extension
                     $menuItem->setField('IconClass', $iconClass);
                     $menuItem->setField('HasCSSIcon', strtolower(Convert::raw2htmlname(str_replace('\\', '-', $class))));
                     $menuItem->setField('LinkingMode', $child->LinkingMode);
+                    // Carry over the position from the menu_groups config (set in GroupedMainMenu()),
+                    // a freshly created controller has none and the sort below would keep menu_priority order
+                    $menuItem->setField('SortOrder', $child->SortOrder);
                     $filtered->push($menuItem);
                 }
             }
