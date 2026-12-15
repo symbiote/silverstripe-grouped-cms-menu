@@ -3,7 +3,7 @@
 This module allows you to group CMS menu items into nested lists which expand when clicked (accordion: opening a group closes the others,
 the group containing the active menu item is open on load). This is useful when 
 there are so many CMS menu items that screen space becomes an issue. When the CMS menu is collapsed
-(icons only), a click on a group opens its first item, as before.
+(icons only), a click on a group shows its items in a flyout next to the icon.
 
 Previous versions are available through the appropriate branch.
 
@@ -71,7 +71,8 @@ SilverStripe\Admin\LeftAndMain:
 
 ## Group icons
 
-You can add a CSS class to groups for the purpose of adding an icon. The class name will be prefixed with 'font-icon-'.
+You can add a CSS class to groups for the purpose of adding an icon. The class is used as-is, so for an admin
+icon font class include the 'font-icon-' prefix.
 In the example below the same icon used for the Pages menu item will be used for the Content group:
 
 ```yml
