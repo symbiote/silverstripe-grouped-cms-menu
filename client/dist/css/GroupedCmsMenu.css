@@ -1,8 +1,16 @@
 .cms-menu {
-    width: 220px !important;
     /* Sub item colours: the CMS menu background of the Silverstripe admin and a slightly darker hover/current tone */
     --grouped-menu-sub-bg: #f5fcff;
     --grouped-menu-sub-active-bg: #d8e4eb;
+}
+
+/* Wider menu than the admin's 180px, on desktop only: below 768px the admin's own off-canvas width
+   (calc(100% - 59px)) applies. The admin sets both widths with !important, so this needs it too;
+   ".cms-menu.collapsed" (60px) stays more specific and keeps working. */
+@media (min-width: 768px) {
+    .cms-menu {
+        width: 220px !important;
+    }
 }
 
 .cms-menu__list {
@@ -182,4 +190,10 @@
 
 .cms-menu.collapsed .cms-menu__list li.flyout > ul.group span.text {
     display: block;
+}
+
+/* Collapsed menu: sub items show only in the flyout. The admin hides them (".cms-menu.collapsed .cms-menu__list li ul"),
+   but the "li.opened ul.group" rule above outranks that and drew the current group's items inline in the 60px column. */
+.cms-menu.collapsed .cms-menu__list li:not(.flyout) > ul.group {
+    display: none;
 }
