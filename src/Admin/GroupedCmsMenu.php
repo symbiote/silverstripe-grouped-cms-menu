@@ -43,11 +43,13 @@ class GroupedCmsMenu extends Extension
         $itemSort = 0;
 
         foreach ($groupSettings as $groupName => $menuItems) {
-            if (!count($menuItems['children'])) {
+            // A group without a children list (config in another shape) is skipped, not a fatal error
+            $groupChildren = $menuItems['children'] ?? [];
+            if (!count($groupChildren)) {
                 continue;
             }
 
-            foreach ($menuItems['children'] as $menuItem) {
+            foreach ($groupChildren as $menuItem) {
                 $itemsToGroup[$menuItem] = [
                     'Group'     => $groupName,
                     'Priority'  => (array_key_exists('priority', $groupSettings[$groupName])) ? $groupSettings[$groupName]['priority'] : $groupSort,
@@ -172,7 +174,7 @@ class GroupedCmsMenu extends Extension
         $menuIconStyling = '';
         foreach ($children as $child) {
             foreach ($groupSettings as $group => $candidates) {
-                $candidates = str_replace('-', '\\', $candidates['children']);
+                $candidates = str_replace('-', '\\', $candidates['children'] ?? []);
                 $class = $child->MenuItem->controller;
                 $iconClass = null;
                 $menuIcon = LeftAndMain::menu_icon_for_class($class);
